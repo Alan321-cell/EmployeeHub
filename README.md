@@ -354,11 +354,16 @@ The Docker setup is intended for development and demonstration. Review the produ
 
 ## Author
 
-**EmployeeHub Contributors**
 
-This repository is structured as a portfolio and final-year college project. Add the project owner's name and preferred contact links to this section when publishing it under a personal GitHub account.
+**Alan Pramod**
 
-For project questions, please open a GitHub issue with a clear description and reproducible steps. Do not include passwords, secrets, or real employee data in issues.
+EmployeeHub was developed by Alan Pramod as a portfolio and final-year college project.
+
+- GitHub: [Alan Pramod](https://github.com/Alan321-cell)
+
+For questions, suggestions, or bug reports, please open a GitHub issue with a clear description and reproducible steps.
+
+Please do not include passwords, API keys, private employee information, or other sensitive data in public issues.
 
 ## Contributing
 
