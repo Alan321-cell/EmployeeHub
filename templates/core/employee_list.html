@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load core_extras %}
+{% block title %}Employees | EmployeeHub{% endblock %}
+{% block page_heading %}Employees{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">PEOPLE DIRECTORY</p><h2>All employees</h2><p>Manage employee records, roles, and employment information.</p></div><a href="{% url 'employee_create' %}" class="btn btn-primary">＋ Add employee</a></div>
+<div class="panel">
+    <form method="get" class="filter-bar">
+        <div class="search-box"><span>⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search by name, ID, email, or role..."></div>
+        <select name="department" class="filter-select"><option value="">All departments</option>{% for department in departments %}<option value="{{ department.id }}" {% if selected_department == department.id|stringformat:'s' %}selected{% endif %}>{{ department.name }}</option>{% endfor %}</select>
+        <select name="status" class="filter-select"><option value="">All statuses</option>{% for value,label in status_choices %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+        <button class="btn btn-secondary" type="submit">Filter</button>
+        {% if query or selected_department or selected_status %}<a href="{% url 'employee_list' %}" class="clear-filter">Clear</a>{% endif %}
+    </form>
+    <div class="table-meta"><span>Showing <strong>{{ employees.paginator.count }}</strong> employee{{ employees.paginator.count|pluralize }}</span><span class="table-hint">Click a name to view the full profile</span></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>EMPLOYEE</th><th>CONTACT</th><th>DEPARTMENT</th><th>ROLE</th><th>JOINED</th><th>STATUS</th><th class="actions-col">ACTIONS</th></tr></thead><tbody>
+    {% for employee in employees %}<tr><td><a class="person-cell" href="{% url 'employee_detail' employee.pk %}"><span class="avatar">{{ employee.initials }}</span><span><strong>{{ employee.full_name }}</strong><small>{{ employee.employee_id }}</small></span></a></td><td><span class="contact-cell">{{ employee.email }}<small>{{ employee.phone }}</small></span></td><td>{{ employee.department|default:'—' }}</td><td>{{ employee.designation }}</td><td>{{ employee.joining_date|date:'d M Y' }}</td><td><span class="badge badge-{{ employee.status|status_class }}">{{ employee.status }}</span></td><td><div class="row-actions"><a href="{% url 'employee_detail' employee.pk %}" class="icon-button" title="View">↗</a><a href="{% url 'employee_update' employee.pk %}" class="icon-button" title="Edit">✎</a><a href="{% url 'employee_delete' employee.pk %}" class="icon-button danger-icon" title="Delete">×</a></div></td></tr>{% empty %}<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">⌕</div><h3>No employees found</h3><p>Try changing your search or filters, or add a new employee.</p><a href="{% url 'employee_create' %}" class="btn btn-primary">Add employee</a></div></td></tr>{% endfor %}
+    </tbody></table></div>
+    {% if employees.has_other_pages %}<div class="pagination"><span>Page {{ employees.number }} of {{ employees.paginator.num_pages }}</span><div>{% if employees.has_previous %}<a href="?page={{ employees.previous_page_number }}&q={{ query }}&department={{ selected_department }}&status={{ selected_status }}">← Previous</a>{% endif %}{% if employees.has_next %}<a href="?page={{ employees.next_page_number }}&q={{ query }}&department={{ selected_department }}&status={{ selected_status }}">Next →</a>{% endif %}</div></div>{% endif %}
+</div>
+{% endblock %}

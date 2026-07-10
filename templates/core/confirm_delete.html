@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Confirm deletion | EmployeeHub{% endblock %}
+{% block page_heading %}Confirm deletion{% endblock %}
+{% block content %}
+<div class="centered-card panel"><div class="danger-circle">!</div><p class="eyebrow">IRREVERSIBLE ACTION</p><h2>Delete this {{ object_type }}?</h2><p class="confirm-copy">You are about to permanently delete <strong>{{ object }}</strong>. This action cannot be undone.</p>{% if object_type == 'employee' %}<p class="warning-note">Attendance and leave records belonging to this employee will also be removed.</p>{% endif %}<form method="post" class="form-actions centered-actions">{% csrf_token %}<a href="{% if object_type == 'employee' %}{% url 'employee_detail' object.pk %}{% else %}{% url 'department_list' %}{% endif %}" class="btn btn-secondary">Cancel</a><button type="submit" class="btn btn-danger">Yes, delete</button></form></div>
+{% endblock %}

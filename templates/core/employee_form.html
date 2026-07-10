@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }} | EmployeeHub{% endblock %}
+{% block page_heading %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">EMPLOYEE DIRECTORY</p><h2>{{ page_title }}</h2><p>Complete the form below to keep the employee record accurate.</p></div><a href="{% url 'employee_list' %}" class="btn btn-secondary">← Back to employees</a></div>
+<form method="post" novalidate>
+{% csrf_token %}
+{% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+<div class="form-layout">
+    <section class="panel form-panel"><div class="panel-header"><div><h3>Personal information</h3><p>Basic identity and contact details</p></div><span class="section-number">01</span></div>
+        <div class="form-grid two-col">
+            <div class="form-group">{{ form.employee_id.label_tag }}{{ form.employee_id }}{% if form.employee_id.help_text %}<small class="help-text">{{ form.employee_id.help_text }}</small>{% endif %}{% for error in form.employee_id.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group">{{ form.first_name.label_tag }}{{ form.first_name }}{% for error in form.first_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group">{{ form.last_name.label_tag }}{{ form.last_name }}{% for error in form.last_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group">{{ form.gender.label_tag }}{{ form.gender }}{% for error in form.gender.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group">{{ form.date_of_birth.label_tag }}{{ form.date_of_birth }}{% for error in form.date_of_birth.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group">{{ form.phone.label_tag }}{{ form.phone }}{% for error in form.phone.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group full-span">{{ form.email.label_tag }}{{ form.email }}{% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group full-span">{{ form.address.label_tag }}{{ form.address }}{% for error in form.address.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+        </div>
+    </section>
+    <section class="panel form-panel"><div class="panel-header"><div><h3>Employment details</h3><p>Role, team, and compensation information</p></div><span class="section-number">02</span></div>
+        <div class="form-grid two-col">
+            <div class="form-group">{{ form.department.label_tag }}{{ form.department }}{% for error in form.department.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group">{{ form.designation.label_tag }}{{ form.designation }}{% for error in form.designation.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group">{{ form.joining_date.label_tag }}{{ form.joining_date }}{% for error in form.joining_date.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group">{{ form.employment_type.label_tag }}{{ form.employment_type }}{% for error in form.employment_type.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group">{{ form.salary.label_tag }}{{ form.salary }}{% for error in form.salary.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group">{{ form.status.label_tag }}{{ form.status }}{% for error in form.status.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group full-span">{{ form.manager.label_tag }}{{ form.manager }}{% for error in form.manager.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+            <div class="form-group full-span">{{ form.notes.label_tag }}{{ form.notes }}{% for error in form.notes.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+        </div>
+    </section>
+    <section class="panel form-panel"><div class="panel-header"><div><h3>Emergency contact</h3><p>Someone to contact in case of emergency</p></div><span class="section-number">03</span></div>
+        <div class="form-grid two-col"><div class="form-group">{{ form.emergency_name.label_tag }}{{ form.emergency_name }}{% for error in form.emergency_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div><div class="form-group">{{ form.emergency_phone.label_tag }}{{ form.emergency_phone }}{% for error in form.emergency_phone.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div></div>
+    </section>
+</div>
+<div class="form-actions"><a href="{% if employee %}{% url 'employee_detail' employee.pk %}{% else %}{% url 'employee_list' %}{% endif %}" class="btn btn-secondary">Cancel</a><button type="submit" class="btn btn-primary">{{ button_text }} <span>→</span></button></div>
+</form>
+{% endblock %}

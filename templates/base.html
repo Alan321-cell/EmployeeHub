@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Employee Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">EM</div>
+            <div>
+                <strong>Employee<span>Hub</span></strong>
+                <small>Management System</small>
+            </div>
+        </div>
+        <nav class="side-nav">
+            <p class="nav-label">MAIN MENU</p>
+            <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><span class="nav-icon">⌂</span> Dashboard</a>
+            <a href="{% url 'employee_list' %}" class="nav-link {% if 'employee' in request.resolver_match.url_name %}active{% endif %}"><span class="nav-icon">♙</span> Employees</a>
+            <a href="{% url 'department_list' %}" class="nav-link {% if 'department' in request.resolver_match.url_name %}active{% endif %}"><span class="nav-icon">▦</span> Departments</a>
+            <p class="nav-label nav-spaced">OPERATIONS</p>
+            <a href="{% url 'attendance_list' %}" class="nav-link {% if 'attendance' in request.resolver_match.url_name %}active{% endif %}"><span class="nav-icon">✓</span> Attendance</a>
+            <a href="{% url 'leave_list' %}" class="nav-link {% if 'leave' in request.resolver_match.url_name %}active{% endif %}"><span class="nav-icon">◷</span> Leave Requests</a>
+            <a href="{% url 'reports' %}" class="nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}"><span class="nav-icon">▤</span> Reports</a>
+            <p class="nav-label nav-spaced">ACCOUNT</p>
+            <a href="{% url 'profile' %}" class="nav-link {% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'change_password' %}active{% endif %}"><span class="nav-icon">⚙</span> My Profile</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">?</div>
+                <strong>Need help?</strong>
+                <small>Use the Django admin panel for advanced management.</small>
+                <a href="/admin/" target="_blank">Open Admin →</a>
+            </div>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="nav-link logout-button" type="submit"><span class="nav-icon">↪</span> Sign out</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+            <div class="topbar-title">
+                <span class="eyebrow">ORGANIZATION PORTAL</span>
+                <h1>{% block page_heading %}Dashboard{% endblock %}</h1>
+            </div>
+            <div class="topbar-actions">
+                <span class="today-label">{{ today|date:'D, d M Y' }}</span>
+                <a href="{% url 'profile' %}" class="user-menu">
+                    <span class="avatar avatar-small">{{ user.get_full_name|default:user.username|slice:':1'|upper }}</span>
+                    <span class="user-meta"><strong>{{ user.get_full_name|default:user.username }}</strong><small>{% if user.is_superuser %}Administrator{% else %}Staff member{% endif %}</small></span>
+                </a>
+            </div>
+        </header>
+
+        <section class="page-content">
+            {% if messages %}
+                <div class="messages-container">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}<button type="button" class="alert-close" onclick="this.parentElement.remove()">×</button></div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+</div>
+{% else %}
+    {% block unauthenticated_content %}{% endblock %}
+{% endif %}
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
